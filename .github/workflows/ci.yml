@@ -57,3 +57,8 @@ jobs:
           echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gitleaks.tar.gz" | sha256sum --check
           tar -xzf gitleaks.tar.gz gitleaks
           ./gitleaks detect --source=. --exit-code=1 --redact
+
+      - name: DLP secret & PII scan (dlp-secret-pii-scanner)
+        uses: John-Axe/dlp-secret-pii-scanner@e95120997b250726e24bff9b2859178c888640e2 # main, adds PII detection on top of gitleaks' secret-only coverage
+        with:
+          fail-on: high
