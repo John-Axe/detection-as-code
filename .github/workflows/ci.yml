@@ -30,7 +30,13 @@ jobs:
         run: pip install --require-hashes -r requirements.txt
 
       - name: Validate Sigma rules (syntax + schema)
-        run: sigma check rules/
+        run: |
+          for i in 1 2 3; do
+            sigma check rules/ && break
+            if [ "$i" = 3 ]; then exit 1; fi
+            echo "sigma check failed (attempt $i/3) — pySigma fetches MITRE ATT&CK tag data over the network on every run, so this may be transient; retrying in 10s"
+            sleep 10
+          done
 
       - name: Validate Elastic TOML rules (schema + ATT&CK)
         run: python tests/validate_toml.py
